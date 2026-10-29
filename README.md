@@ -59,7 +59,7 @@ The dataset contains approximately **200,000 users, 3.4 million orders, 50,000 p
 - Ensure features use only eligible historical information and prevent data leakage.
 - Provide feature tables, field definitions, historical summaries, and product metadata for modeling and visualization.
 
-### Member 2: Baselines and Model Training
+### Member 2: Baselines and Model Training - Yingchun Yuan
 
 - Implement frequency-based and recency-based recommendation baselines.
 - Train Logistic Regression and one tree model, using either LightGBM or XGBoost.
