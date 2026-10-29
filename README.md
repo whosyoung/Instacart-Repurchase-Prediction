@@ -1,5 +1,3 @@
-# EECS6893-Final-Project
-
 # Personalized Repurchase Prediction and Top-K Recommendation
 
 ## Group Member: Yingchun Yuan
