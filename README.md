@@ -1,6 +1,6 @@
 # Personalized Repurchase Prediction and Top-K Recommendation
 
-## Group Member: Yingchun Yuan
+## Group Member: Yingchun Yuan Linke Yu
 
 This project uses historical Instacart orders to predict which previously purchased products a user will buy again in their next order and generate personalized **Top-K recommendations**.
 
