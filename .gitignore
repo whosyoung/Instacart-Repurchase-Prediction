@@ -1,0 +1,18 @@
+# Local Instacart raw dataset (downloaded separately per README.md)
+data/
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Spark local runtime artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+
+# OS files
+.DS_Store
+Thumbs.db
