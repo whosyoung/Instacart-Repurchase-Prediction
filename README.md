@@ -66,3 +66,39 @@ Install the dependencies with `python -m pip install -r requirements.txt` in a P
 The [feature extension experiments](notebooks/03_feature_extension_experiments.ipynb) compare each new feature set with the original models. Results and fitted models are saved in `data/feature_extensions/`.
 
 The [Data Schema and Handoff Guide](docs/DATA_SCHEMA.md) describes the processed inputs and the reproducible Spark script sequence. Git ignores the `data/` directory, which contains the local datasets and generated results.
+
+## 5. Team Responsibilities
+
+### Huaicheng Huang
+
+**Data Preparation and Feature Engineering**
+
+1. Inspect raw table schemas, missing values, duplicate records, and relationships between tables.
+2. Join and aggregate historical orders with Spark and save the processed tables.
+3. Assign users to separate training, validation, and test sets.
+4. Build candidate pairs from products each user previously bought and use the target order to assign repurchase labels.
+5. Build features for purchase frequency, orders since the most recent purchase, user order count, average basket size, and product purchase behavior.
+6. Construct features from eligible prior orders and compute global product statistics using only training users.
+7. Provide the feature tables, field definitions, purchase history summaries, and product metadata for modeling and visualization. [Data Schema and Handoff Guide](docs/DATA_SCHEMA.md)
+
+### Yingchun Yuan
+
+**Baselines and Model Training**
+
+1. Implement recommendation baselines that rank products by purchase frequency and purchase recency.
+2. Train Logistic Regression and LightGBM on the prepared features.
+3. Fit preprocessing on the training set and select model settings by mean validation Recall@10 across users.
+4. Score the same candidate products and generate Top K recommendations using the same user splits for all methods.
+5. Export candidate scores and ranked recommendations in a common format for evaluation. [Prediction Output Format](docs/PREDICTION_OUTPUTS.md)
+6. Record model settings, training times, and prediction times.
+7. Compare the purchase cycle and basket similarity extensions with the base feature set.
+
+### Linke Yu
+
+**Evaluation and Visualization**
+
+1. Apply a consistent evaluation protocol using Precision@K and Recall@K, with NDCG@K as an optional metric.
+2. Compare recommendation quality across the rule baselines and trained models on the test set.
+3. Prepare comparison tables and charts and summarize runtime measurements.
+4. Build a simple interface that shows a user's purchase history, recommended products, the actual next order, and which recommendations were correct.
+5. Consolidate the evaluation results and figures for the final report and presentation.
