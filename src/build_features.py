@@ -1,4 +1,4 @@
-"""Build the 10-column leakage-free feature tables defined in 参数接口.md using PySpark."""
+"""Build the ten base modeling columns from prior orders using PySpark."""
 
 from __future__ import annotations
 
@@ -221,7 +221,7 @@ def build_feature_tables(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build 10-column feature tables with PySpark.")
-    parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--data-dir", type=Path, default=Path("data/raw"))
     parser.add_argument("--processed-dir", type=Path, default=Path("data/processed"))
     args = parser.parse_args()
 

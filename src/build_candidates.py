@@ -141,7 +141,7 @@ def build_candidates_and_labels(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build (user_id, product_id) candidates & labels.")
-    parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--data-dir", type=Path, default=Path("data/raw"))
     parser.add_argument("--processed-dir", type=Path, default=Path("data/processed"))
     args = parser.parse_args()
 

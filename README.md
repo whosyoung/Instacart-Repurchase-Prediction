@@ -1,14 +1,12 @@
-# Personalized Repurchase Prediction and Top-K Recommendation
+# Personalized Repurchase Prediction and Top K Recommendation
 
-## Group Member: Huaicheng Huang, Yingchun Yuan, Linke Yu
-
-This project uses historical Instacart orders to predict which previously purchased products a user will buy again in their next order and generate personalized **Top-K recommendations**.
+This project uses historical Instacart orders to predict which previously purchased products a user will buy again in their next order and generate personalized **Top K recommendations**.
 
 ## 1. Project Overview
 
 The central question is:
 
-> Can a model using historical purchasing behavior predict next-order repurchases more accurately than recommending a user's most frequently or recently purchased products?
+> Can a model using historical purchasing behavior predict repurchases in the next order more accurately than recommending a user's most frequently or recently purchased products?
 
 For each user:
 
@@ -17,10 +15,9 @@ For each user:
 3. Predict whether each candidate appears in the target order.
 4. Rank candidates by their scores and recommend the top K products.
 
-Each sample represents a **user–product pair**:
+Each sample represents a **pair of a user and a product**:
 
-- **Label 1:** The candidate appears in the target order.
-- **Label 0:** The candidate does not appear in the target order.
+A label of **1** marks a product that appears in the target order. A label of **0** marks a candidate that does not appear in that order.
 
 The project focuses on **repurchasing previously purchased products**. Recommending products a user has never purchased is outside the current scope.
 
@@ -28,11 +25,11 @@ The project focuses on **repurchasing previously purchased products**. Recommend
 
 We use the **Instacart Market Basket Analysis** dataset, originally released by Instacart for its Kaggle competition.
 
-Download mirror: [Hugging Face — Instacart Market Basket Analysis](https://huggingface.co/datasets/attik/Instacart-Market-Basket-Analysis/tree/main)
+Download the dataset from the [Instacart Market Basket Analysis mirror on Hugging Face](https://huggingface.co/datasets/attik/Instacart-Market-Basket-Analysis/tree/main)
 
-The mirror is a third-party source.
+The mirror is hosted by an independent provider.
 
-Place the following six CSV files in `data/`:
+Place the following six CSV files in `data/raw/`:
 
 | File | Purpose |
 | --- | --- |
@@ -43,33 +40,29 @@ Place the following six CSV files in `data/`:
 | `aisles.csv` | Aisle names |
 | `departments.csv` | Department names |
 
-The dataset contains approximately **200,000 users, 3.4 million orders, 50,000 products, and 32 million historical order-item records**.
+The dataset contains approximately **200,000 users, 3.4 million orders, 50,000 products, and 32 million records of products in historical orders**.
 
-## 3. Team Responsibilities
+## 3. Project Layout
 
-### Member 1: Data Preparation and Feature Engineering - Huaicheng Huang
+| Location | Contents |
+| --- | --- |
+| `notebooks/01_data_preparation_and_features.ipynb` | Spark data preparation, user splits, candidate labels, and feature engineering |
+| `notebooks/02_baseline_and_models.ipynb` | Frequency and recency baselines, Logistic Regression, and LightGBM |
+| `notebooks/03_feature_extension_experiments.ipynb` | Purchase cycle and basket similarity experiments |
+| `src/` | Data preparation and experiment scripts |
+| `docs/` | Data schemas and prediction output format |
+| `data/raw/` | Six original Instacart CSV files |
+| `data/processed/` | Split, candidate, feature, and evaluation input tables |
+| `data/model_results/` | Validation and test predictions, fitted models, and run records |
 
-- Inspect data schemas, missing values, duplicates, and relationships between tables.
-- Join and aggregate historical orders using Spark, saving processed data as needed.
-- Split users into training, validation, and test sets.
-- Generate user–product candidates from previously purchased products and construct labels using the target order.
-- Build basic features, including purchase frequency, recency, user order count, average basket size, and product-level statistics.
-- Ensure features use only eligible historical information and prevent data leakage.
-- Provide feature tables, field definitions, historical summaries, and product metadata for modeling and visualization (see [Data Schema & Handoff Guide](docs/DATA_SCHEMA.md) / [中文字段说明](docs/DATA_SCHEMA_CN.md)).
+## 4. Run the Pipeline
 
-### Member 2: Baselines and Model Training - Yingchun Yuan
+Install the dependencies with `python -m pip install -r requirements.txt` in a Python 3.12 environment. Select that environment as the Jupyter kernel. The Spark preparation step also uses Java 17.
 
-- Implement frequency-based and recency-based recommendation baselines.
-- Train Logistic Regression and one tree model, using either LightGBM or XGBoost.
-- Handle model-specific preprocessing and tune hyperparameters on the validation set.
-- Generate candidate scores and Top-K recommendations using the same data splits and candidate sets across methods.
-- Export predictions in a consistent format for evaluation.
-- Record model configurations, training time, and prediction time.
+1. Place the six CSV files in `data/raw/`. Run the [data preparation notebook](notebooks/01_data_preparation_and_features.ipynb) to populate `data/processed/`.
+2. Run the [baselines and models notebook](notebooks/02_baseline_and_models.ipynb). It fits on the training split, selects both models by mean validation Recall@10 across users, and scores the test split once the settings are fixed.
+3. Use `data/model_results/test/` to compare Precision@K and Recall@K at K = 5, 10, and 20. The predictions, timing records, and fitted models follow the [prediction output format](docs/PREDICTION_OUTPUTS.md).
 
-### Member 3: Evaluation and Visualization
+The [feature extension experiments](notebooks/03_feature_extension_experiments.ipynb) compare each new feature set with the original models. Results and fitted models are saved in `data/feature_extensions/`.
 
-- Implement a consistent evaluation procedure using Precision@K and Recall@K, with NDCG@K as an optional metric.
-- Compare the recommendation quality of the baselines and predictive models.
-- Create result tables and charts, and summarize runtime measurements.
-- Build a simple interface showing user purchase history, recommendations, actual next-order products, and successful predictions.
-- Consolidate evaluation results and figures for the final report and presentation.
+The [Data Schema and Handoff Guide](docs/DATA_SCHEMA.md) describes the processed inputs and the reproducible Spark script sequence. Git ignores the `data/` directory, which contains the local datasets and generated results.

@@ -169,7 +169,7 @@ def build_test_user_summaries(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build product metadata and test summaries.")
-    parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--data-dir", type=Path, default=Path("data/raw"))
     parser.add_argument("--processed-dir", type=Path, default=Path("data/processed"))
     args = parser.parse_args()
 

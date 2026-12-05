@@ -162,7 +162,7 @@ def verify_splits(splits_df: DataFrame, train_items_df: DataFrame) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Split Instacart users with PySpark (leakage-free).")
-    parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--data-dir", type=Path, default=Path("data/raw"))
     parser.add_argument("--output-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--train-ratio", type=float, default=0.70)
     parser.add_argument("--val-ratio", type=float, default=0.15)
