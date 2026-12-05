@@ -1,6 +1,6 @@
 # Personalized Repurchase Prediction and Top-K Recommendation
 
-## Group Member: Yingchun Yuan Linke Yu
+## Group Member: Huaicheng Huang, Yingchun Yuan, Linke Yu
 
 This project uses historical Instacart orders to predict which previously purchased products a user will buy again in their next order and generate personalized **Top-K recommendations**.
 
@@ -47,7 +47,7 @@ The dataset contains approximately **200,000 users, 3.4 million orders, 50,000 p
 
 ## 3. Team Responsibilities
 
-### Member 1: Data Preparation and Feature Engineering
+### Member 1: Data Preparation and Feature Engineering - Huaicheng Huang
 
 - Inspect data schemas, missing values, duplicates, and relationships between tables.
 - Join and aggregate historical orders using Spark, saving processed data as needed.
@@ -55,7 +55,7 @@ The dataset contains approximately **200,000 users, 3.4 million orders, 50,000 p
 - Generate user–product candidates from previously purchased products and construct labels using the target order.
 - Build basic features, including purchase frequency, recency, user order count, average basket size, and product-level statistics.
 - Ensure features use only eligible historical information and prevent data leakage.
-- Provide feature tables, field definitions, historical summaries, and product metadata for modeling and visualization.
+- Provide feature tables, field definitions, historical summaries, and product metadata for modeling and visualization (see [Data Schema & Handoff Guide](docs/DATA_SCHEMA.md) / [中文字段说明](docs/DATA_SCHEMA_CN.md)).
 
 ### Member 2: Baselines and Model Training - Yingchun Yuan
 
