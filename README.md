@@ -1,4 +1,4 @@
-# Personalized Repurchase Prediction and Top K Recommendation
+# Instacart Repurchase Prediction and Top K Recommendations
 
 This project uses historical Instacart orders to predict which previously purchased products a user will buy again in their next order and generate personalized **Top K recommendations**.
 
