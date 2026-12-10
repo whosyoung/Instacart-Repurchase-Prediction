@@ -2,6 +2,12 @@
 
 This project uses historical Instacart orders to predict which previously purchased products a user will buy again in their next order and generate personalized **Top K recommendations**.
 
+## Live Streamlit Demo
+
+[Open the Streamlit demo](https://eecs6893-repurchase-demo.streamlit.app/)
+
+Compare Precision@K, Recall@K, and prediction and export runtimes for the four recommendation methods. In **User Demo**, choose a test user, a method, and a cutoff of 5, 10, or 20 to see the user's purchase history and compare the recommendations with the actual next order.
+
 ## 1. Project Overview
 
 The central question is:
