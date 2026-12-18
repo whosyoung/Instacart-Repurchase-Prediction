@@ -71,6 +71,15 @@ Install the dependencies with `python -m pip install -r requirements.txt` in a P
 
 The [feature extension experiments](notebooks/03_feature_extension_experiments.ipynb) compare each new feature set with the original models. Results and fitted models are saved in `data/feature_extensions/`.
 
+The [extended evaluation notebook](notebooks/05_extended_evaluation.ipynb) uses the existing test predictions to conduct further analysis:
+
+- User behavior analysis across 12 user groups.
+- Fixed recommendation size and ceiling-adjusted recall.
+- Recommendation quality and computational cost.
+- Ranking scalability across different candidate sizes.
+
+The generated figures are saved in `figures/`.
+
 The [Data Schema and Handoff Guide](docs/DATA_SCHEMA.md) describes the processed inputs and the reproducible Spark script sequence. Git ignores the `data/` directory, which contains the local datasets and generated results.
 
 ## 5. Team Responsibilities
