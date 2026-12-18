@@ -112,8 +112,10 @@ The [Data Schema and Handoff Guide](docs/DATA_SCHEMA.md) describes the processed
 
 **Evaluation and Visualization**
 
-1. Apply a consistent evaluation protocol using Precision@K and Recall@K, with NDCG@K as an optional metric.
-2. Compare recommendation quality across the rule baselines and trained models on the test set.
-3. Prepare comparison tables and charts and summarize runtime measurements.
-4. Build a simple interface that shows a user's purchase history, recommended products, the actual next order, and which recommendations were correct.
-5. Consolidate the evaluation results and figures for the final report and presentation.
+1. Evaluate recommendation performance using Precision@K and Recall@K.
+2. Compare recommendation quality across four methods on the test set.
+3. Analyze recommendation performance across different user behavior groups.
+4. Examine the impact of fixed recommendation size using ceiling-adjusted recall.
+5. Analyze computational cost, runtime breakdown, and ranking scalability.
+6. Build and deploy an interactive Streamlit recommendation dashboard.
+7. Consolidate experimental results, tables, and figures for the final report and presentation.
